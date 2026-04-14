@@ -1,0 +1,227 @@
+/* Sistema Financeiro - Tema Dark (Preto, Azul e Branco) */
+
+:root {
+    --bg-dark: #000000;
+    --bg-card: #121212;
+    --bg-card-hover: #1e1e1e;
+    --primary-blue: #007bff;
+    --primary-blue-hover: #0056b3;
+    --text-white: #ffffff;
+    --text-gray: #b0b0b0;
+    --border-color: #333333;
+    --success-green: #28a745;
+    --danger-red: #dc3545;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+}
+
+/* ========== NAVBAR ========== */
+.navbar {
+    background-color: var(--bg-card) !important;
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 0;
+}
+
+.navbar-brand {
+    color: var(--primary-blue) !important;
+    font-weight: 800;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.navbar-nav .nav-link {
+    color: var(--text-white) !important;
+    font-weight: 500;
+    margin: 0 0.5rem;
+    transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: var(--primary-blue) !important;
+}
+
+/* ========== JUMBOTRON / HERO ========== */
+.jumbotron {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    padding: 3rem 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 20px rgba(0, 123, 255, 0.1);
+}
+
+.jumbotron h1 {
+    color: var(--text-white);
+    font-weight: 800;
+}
+
+.jumbotron p {
+    color: var(--text-gray);
+}
+
+/* ========== CARDS ========== */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    transition: all 0.3s ease;
+    margin-bottom: 1.5rem;
+}
+
+.card:hover {
+    background-color: var(--bg-card-hover);
+    border-color: var(--primary-blue);
+    transform: translateY(-5px);
+}
+
+.card-header {
+    background-color: rgba(0, 123, 255, 0.1);
+    border-bottom: 1px solid var(--border-color);
+    color: var(--primary-blue);
+    font-weight: 700;
+    padding: 1rem 1.5rem;
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+.card-title {
+    color: var(--text-white);
+    font-weight: 700;
+}
+
+.card-text {
+    color: var(--text-gray);
+}
+
+/* Cards do Dashboard com cores */
+.card.bg-primary { background-color: rgba(0, 123, 255, 0.2) !important; border-color: var(--primary-blue); }
+.card.bg-success { background-color: rgba(40, 167, 69, 0.2) !important; border-color: var(--success-green); }
+.card.bg-info { background-color: rgba(23, 162, 184, 0.2) !important; border-color: #17a2b8; }
+
+.card .btn-light {
+    background-color: var(--primary-blue);
+    color: white;
+    border: none;
+}
+
+.card .btn-light:hover {
+    background-color: var(--primary-blue-hover);
+}
+
+/* ========== TABLES ========== */
+.table {
+    background-color: var(--bg-card);
+    color: var(--text-white);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.table thead {
+    background-color: var(--primary-blue);
+    color: white;
+}
+
+.table thead th {
+    border: none;
+    padding: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+.table tbody td {
+    border-color: var(--border-color);
+    padding: 1rem;
+    color: var(--text-gray);
+}
+
+.table tbody tr:hover {
+    background-color: var(--bg-card-hover);
+}
+
+/* ========== BUTTONS ========== */
+.btn-primary {
+    background-color: var(--primary-blue);
+    border-color: var(--primary-blue);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-blue-hover);
+    border-color: var(--primary-blue-hover);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border: 1px solid var(--text-gray);
+    color: var(--text-white);
+}
+
+.btn-secondary:hover {
+    background-color: var(--text-gray);
+    color: black;
+}
+
+/* ========== FORMS ========== */
+.form-control {
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    color: var(--text-white);
+    padding: 0.75rem 1rem;
+}
+
+.form-control:focus {
+    background-color: var(--bg-dark);
+    border-color: var(--primary-blue);
+    color: var(--text-white);
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25);
+}
+
+.form-label {
+    color: var(--text-gray);
+    font-weight: 600;
+}
+
+/* ========== BADGES ========== */
+.badge.bg-success { background-color: var(--success-green) !important; }
+.badge.bg-danger { background-color: var(--danger-red) !important; }
+
+/* ========== ALERTS ========== */
+.alert {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-white);
+}
+
+.alert-success { border-left: 5px solid var(--success-green); }
+.alert-danger { border-left: 5px solid var(--danger-red); }
+
+/* ========== HEADINGS ========== */
+h1, h2, h3 {
+    color: var(--primary-blue);
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+}
+
+/* ========== RESPONSIVIDADE ========== */
+@media (max-width: 768px) {
+    .jumbotron { padding: 2rem 1rem; }
+    h1 { font-size: 1.5rem; }
+}

@@ -1,0 +1,60 @@
+# Sistema Financeiro Simplificado 💰
+
+Este é um projeto de backend desenvolvido para a disciplina de **Projeto Backend (Primeira Menção)**. A aplicação consiste em um sistema de controle financeiro pessoal que permite aos usuários gerenciar contas, categorias e transações de receitas e despesas.
+
+## 🚀 Funcionalidades Principais
+- **Gestão de Usuários:** Cadastro e Login seguro para acesso às funcionalidades.
+- **Contas Financeiras:** Criação, edição e exclusão de contas (ex: Carteira, Banco, Investimentos).
+- **Categorização:** Organização de lançamentos por categorias personalizáveis (ex: Alimentação, Lazer, Salário).
+- **Transações:** Registro detalhado de entradas (receitas) e saídas (despesas) com atualização automática do saldo da conta.
+- **Dashboard:** Visão geral dos saldos e das últimas transações realizadas.
+
+## 🛠️ Tecnologias Utilizadas
+- **Linguagem:** Python 3.11+
+- **Framework Web:** Flask
+- **Banco de Dados:** SQLite (Relacional)
+- **ORM:** Flask-SQLAlchemy
+- **Migrações:** Flask-Migrate (Alembic)
+- **Autenticação:** Flask-Login
+- **Ambiente:** python-dotenv (Variáveis de ambiente)
+
+## 📊 Estrutura do Banco de Dados
+O sistema utiliza 4 tabelas principais com relacionamentos:
+1.  **Users:** Armazena informações de autenticação (ID, Username, Email, Password).
+2.  **Accounts:** Contas vinculadas ao usuário (ID, Nome, Saldo Atual, User_ID).
+3.  **Categories:** Categorias criadas pelo usuário (ID, Nome, User_ID).
+4.  **Transactions:** Registros financeiros (ID, Descrição, Valor, Tipo [income/expense], Data, User_ID, Account_ID, Category_ID).
+
+## ⚖️ Regras de Negócio Implementadas
+Conforme os requisitos do projeto, as seguintes validações foram aplicadas:
+- **Valor Positivo:** Todo lançamento financeiro deve possuir um valor obrigatoriamente maior que zero.
+- **Consistência Semântica:** Cada transação deve estar associada a uma categoria e a uma conta válida.
+- **Integridade de Dados:** Não é permitido excluir uma Conta ou Categoria que possua transações vinculadas.
+- **Atualização de Saldo:** O saldo da conta é recalculado automaticamente a cada nova transação, edição ou exclusão.
+
+## 🛣️ Principais Rotas da API
+| Método | Rota | Descrição | Protegida? |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/` | Página inicial informativa. | Não |
+| `POST` | `/register` | Cadastro de novo usuário. | Não |
+| `POST` | `/login` | Acesso ao sistema. | Não |
+| `GET` | `/dashboard` | Visão geral financeira. | Sim |
+| `POST` | `/add_transaction` | Registro de nova receita/despesa. | Sim |
+| `POST` | `/delete_account/<id>` | Remoção de conta (se vazia). | Sim |
+
+## 💻 Como Executar o Projeto
+1.  Certifique-se de ter o Python instalado.
+2.  Crie um ambiente virtual: `python -m venv venv`
+3.  Ative o ambiente: `venv\Scripts\activate` (Windows) ou `source venv/bin/activate` (Mac/Linux).
+4.  Instale as dependências: `pip install -r requirements.txt` (ou instale manualmente Flask, Flask-SQLAlchemy, etc).
+5.  Configure o banco de dados:
+    ```bash
+    $env:FLASK_APP = "run.py"
+    flask db upgrade
+    ```
+6.  Inicie o servidor: `python run.py`
+7.  Acesse: `http://localhost:5000`
+
+---
+**Desenvolvido por:** Guilherme e Pedro
+**Projeto Menção 1 - Engenharia de Software**

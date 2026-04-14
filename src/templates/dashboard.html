@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">Bem-vindo, {{ current_user.username }}!</h1>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-header">Contas</div>
+                <div class="card-body">
+                    <h5 class="card-title">Gerencie suas contas</h5>
+                    <p class="card-text">Visualize e adicione suas contas financeiras.</p>
+                    <a href="{{ url_for("accounts") }}" class="btn btn-light">Ver Contas</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-header">Categorias</div>
+                <div class="card-body">
+                    <h5 class="card-title">Organize suas categorias</h5>
+                    <p class="card-text">Crie e edite categorias para suas transações.</p>
+                    <a href="{{ url_for("categories") }}" class="btn btn-light">Ver Categorias</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-info mb-3">
+                <div class="card-header">Transações</div>
+                <div class="card-body">
+                    <h5 class="card-title">Registre suas transações</h5>
+                    <p class="card-text">Adicione e visualize suas receitas e despesas.</p>
+                    <a href="{{ url_for("transactions") }}" class="btn btn-light">Ver Transações</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="mt-5">Últimas Transações</h2>
+    {% if transactions %}
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Descrição</th>
+                    <th>Valor</th>
+                    <th>Tipo</th>
+                    <th>Data</th>
+                    <th>Conta</th>
+                    <th>Categoria</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for transaction in transactions %}
+                    <tr>
+                        <td>{{ transaction.description }}</td>
+                        <td>R$ {{ "%.2f" | format(transaction.amount) }}</td>
+                        <td>{{ "Receita" if transaction.type == "income" else "Despesa" }}</td>
+                        <td>{{ transaction.date.strftime("%d/%m/%Y") }}</td>
+                        <td>{{ transaction.account.name }}</td>
+                        <td>{{ transaction.category.name }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Nenhuma transação recente.</p>
+    {% endif %}
+{% endblock %}

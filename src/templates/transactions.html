@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Minhas Transações{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">Minhas Transações</h1>
+    <a href="{{ url_for("add_transaction") }}" class="btn btn-primary mb-3">Adicionar Nova Transação</a>
+
+    {% if transactions %}
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Descrição</th>
+                    <th>Valor</th>
+                    <th>Tipo</th>
+                    <th>Data</th>
+                    <th>Conta</th>
+                    <th>Categoria</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for transaction in transactions %}
+                    <tr>
+                        <td>{{ transaction.description }}</td>
+                        <td>R$ {{ "%.2f" | format(transaction.amount) }}</td>
+                        <td>
+                            <span class="badge {% if transaction.type == 'income' %}bg-success{% else %}bg-danger{% endif %}">
+                                {{ "Receita" if transaction.type == "income" else "Despesa" }}
+                            </span>
+                        </td>
+                        <td>{{ transaction.date.strftime("%d/%m/%Y") }}</td>
+                        <td>{{ transaction.account.name }}</td>
+                        <td>{{ transaction.category.name }}</td>
+                        <td>
+                            <a href="{{ url_for("edit_transaction", transaction_id=transaction.id) }}" class="btn btn-sm btn-warning">Editar</a>
+                            <form action="{{ url_for("delete_transaction", transaction_id=transaction.id) }}" method="POST" style="display:inline;">
+                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm(\'Tem certeza que deseja deletar esta transação?\');">Deletar</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Nenhuma transação cadastrada. Adicione uma nova transação para começar!</p>
+    {% endif %}
+{% endblock %}

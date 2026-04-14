@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Bem-vindo ao Sistema Financeiro{% endblock %}
+
+{% block content %}
+    <div class="jumbotron text-center">
+        <h1 class="display-4">Bem-vindo ao Sistema Financeiro!</h1>
+        <p class="lead">Sua solução simples para gerenciar suas finanças pessoais.</p>
+        <hr class="my-4">
+        <p>Faça login para começar a organizar suas contas, categorias e transações.</p>
+        <p class="lead">
+            <a class="btn btn-primary btn-lg" href="{{ url_for("login") }}" role="button">Login</a>
+            <a class="btn btn-secondary btn-lg" href="{{ url_for("register") }}" role="button">Registrar</a>
+        </p>
+    </div>
+{% endblock %}
