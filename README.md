@@ -165,15 +165,5 @@ python run.py
 
 A aplicação estará disponível em `http://127.0.0.1:5000/`.
 
-## Vídeo de Demonstração
 
-Um vídeo de demonstração (3 a 5 minutos) deverá ser preparado, cobrindo:
-
--   Execução das principais funcionalidades (registro, login, adição/edição/exclusão de contas, categorias e transações).
--   Demonstração de pelo menos uma regra de negócio (ex: tentativa de deletar conta com transações, adicionar transação com valor negativo).
--   Explicação geral do funcionamento da aplicação.
-
---- 
-
-**Autor:** Manus AI
 **Data:** 14 de Abril de 2026
